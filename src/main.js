@@ -76,9 +76,8 @@ const setLoading = (isLoading) => {
 const setupRecaptcha = () => {
   if (!recaptchaVerifier) {
     recaptchaVerifier = new RecaptchaVerifier(auth, els.recaptchaContainer, {
-      'size': 'normal'
+      'size': 'invisible'
     });
-    recaptchaVerifier.render();
   }
 };
 
