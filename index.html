@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tef-sms-2fa-tests</title>
+</head>
+
+<body>
+  <div id="app">
+    <div class="container">
+      <h1>Firebase SMS 2FA</h1>
+
+      <!-- Notifications/Errors -->
+      <div id="message" class="message hidden"></div>
+
+      <!-- Loading Overlay -->
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Auth Section -->
+      <div id="auth-section">
+        <div class="tabs">
+          <button id="tab-login" class="active">Login</button>
+          <button id="tab-register">Register</button>
+        </div>
+
+        <form id="auth-form">
+          <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="name@example.com" required />
+          </div>
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" id="auth-btn">Login</button>
+        </form>
+      </div>
+
+      <!-- MFA Challenge Section (Login 2nd Factor) -->
+      <div id="mfa-challenge-section" class="hidden">
+        <h2>Verify Identity</h2>
+        <p>Enter the code sent to your phone ending in <span id="mfa-phone-hint">...</span></p>
+        <form id="mfa-challenge-form">
+          <div class="input-group">
+            <label for="mfa-code">Verification Code</label>
+            <input type="text" id="mfa-code" placeholder="123456" required />
+          </div>
+          <button type="submit">Verify</button>
+        </form>
+      </div>
+
+      <!-- Dashboard Section (Logged In) -->
+      <div id="dashboard-section" class="hidden">
+        <div class="user-info">
+          <p>Logged in as: <strong id="user-email"></strong></p>
+          <p>Email Verified: <span id="email-status" class="badge">Checking...</span></p>
+          <button id="verify-email-btn" class="secondary small hidden"
+            style="margin-top: 5px; width: auto; padding: 5px 10px; font-size: 0.8rem;">Send Verification Email</button>
+          <p style="margin-top: 10px;">MFA Status: <span id="mfa-status" class="badge">Checking...</span></p>
+        </div>
+
+        <div class="actions">
+          <button id="enroll-mfa-btn" class="secondary">Enroll SMS MFA</button>
+          <button id="logout-btn" class="outline">Logout</button>
+        </div>
+
+        <!-- Enrollment Flow -->
+        <div id="enrollment-flow" class="hidden card">
+          <h3>Enroll SMS MFA</h3>
+          <div id="enroll-step-1">
+            <div class="input-group">
+              <label for="phone-number">Phone Number</label>
+              <input type="tel" id="phone-number" placeholder="+1 555 555 5555" />
+            </div>
+            <button id="send-code-btn">Send Code</button>
+          </div>
+
+          <div id="enroll-step-2" class="hidden">
+            <div class="input-group">
+              <label for="enroll-code">Verification Code</label>
+              <input type="text" id="enroll-code" placeholder="123456" />
+            </div>
+            <button id="verify-enroll-btn">Verify & Enable</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recaptcha Container -->
+      <div id="recaptcha-container"></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
