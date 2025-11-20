@@ -1,0 +1,9 @@
+{
+  "appId": "com.tefsms.app",
+  "appName": "TefSms2fa",
+  "webDir": "dist",
+  "server": {
+    "hostname": "tefsms.app",
+    "androidScheme": "https"
+  }
+}
